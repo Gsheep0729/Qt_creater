@@ -1,0 +1,11 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icon/close.png</file>
+        <file>icon/config.db</file>
+        <file>icon/download.png</file>
+        <file>icon/mini.png</file>
+        <file>icon/nodelist.png</file>
+        <file>icon/tasklist.png</file>
+        <file>icon/upload.png</file>
+    </qresource>
+</RCC>
