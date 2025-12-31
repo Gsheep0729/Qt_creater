@@ -1,0 +1,28 @@
+{
+    "tasks": [
+        {
+            "label": "qmake",
+            "command": "/opt/QT/6.9.2/gcc_64/bin/qmake",
+            "args": [
+                "${workspaceFolder}/EventSystem.pro",
+                "-o", "${workspaceFolder}/build/Desktop_Qt_6_9_2-Debug/Makefile"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/build/Desktop_Qt_6_9_2-Debug"
+            },
+            "dependsOn": ["make"],  // 关键：qmake完成后自动执行make
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "make",
+            "command": "make",
+            "options": {
+                "cwd": "${workspaceFolder}/build/Desktop_Qt_6_9_2-Debug"
+            }
+        }
+    ],
+    "version": "2.0.0"
+}

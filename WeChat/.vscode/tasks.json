@@ -1,0 +1,38 @@
+// 任务配置文件（tasks.json）
+// ​​作用​​：定义构建系统的自动化任务
+// 任务1：qmake任务
+// ​​功能​​：运行qmake生成Makefile
+// ​​命令​​：/opt/QT/6.9.2/gcc_64/bin/qmake
+// ​​参数​​：处理WeChat.pro项目文件，输出到指定目录
+// ​​依赖​​：qmake完成后自动执行make
+// 任务2：make任务
+// ​​功能​​：执行make命令进行编译
+// ​​工作目录​​：构建输出目录
+{
+    "tasks": [
+        {
+            "label": "qmake",
+            "command": "/opt/QT/6.9.2/gcc_64/bin/qmake",
+            "args": [
+                "${workspaceFolder}/WeChat.pro", // 处理WeChat.pro项目文件
+                "-o", "${workspaceFolder}/build/Desktop_Qt_6_9_2-Debug/Makefile"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/build/Desktop_Qt_6_9_2-Debug"
+            },
+            "dependsOn": ["make"],  // 关键：qmake完成后自动执行make
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "make",
+            "command": "make",
+            "options": {
+                "cwd": "${workspaceFolder}/build/Desktop_Qt_6_9_2-Debug"
+            }
+        }
+    ],
+    "version": "2.0.0"
+}
